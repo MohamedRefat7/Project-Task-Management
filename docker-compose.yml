@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/electrobi_tasks
+      JWT_SECRET: local-dev-secret
+      JWT_EXPIRES_IN: 1d
+      REFRESH_TOKEN_SECRET: local-refresh-secret
+      REFRESH_TOKEN_EXPIRES_IN: 7d
+      REQUEST_BODY_LIMIT: 100kb
+      AUTH_RATE_LIMIT_WINDOW_MS: 900000
+      AUTH_RATE_LIMIT_MAX: 20
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
